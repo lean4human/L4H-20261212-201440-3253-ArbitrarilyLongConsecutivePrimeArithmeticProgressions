@@ -24,6 +24,30 @@
           "value": "目标要求全体素数的递增序列中存在任意指定长度的等间距连续段。将连续性写入命题，可逐项检验首末项之间是否还有其他素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first required length is three. Singletons and adjacent pairs supply the trivial positive lengths below three. Offset zero selects the initial prime, and the final offset is k minus one.",
+        "correspondence": {
+          "conclusion": "For each admissible length, one start and one common difference work for all offsets below that length. The block contains every prime from its first term to its last term.",
+          "correspondence": "At FormalConjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b, Erdos141.erdos_141 requires the same set of size k to be both an arithmetic progression and a block of consecutive primes. A positive difference makes the natural-number progression strictly increasing. An upstream witness has positive difference because a zero difference would make its set a singleton. The two increasing enumerations of that set agree term by term. Conversely, the frozen equality gives the two enumerations of a set of size k. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/141.lean",
+          "definitions": "The full increasing prime sequence is the zero-based enumeration Nat.nth Nat.Prime. The offset i selects the prime at the absolute index a + i. Ordinary natural-number multiplication gives the displacement i * d.",
+          "hypotheses": "The length k is a natural number at least three. The start and offset are natural numbers. The chosen natural common difference is positive.",
+          "reviewer": "site-review-FoZz5KDTRA9Zh5GPiZyDNqRnhJk87rmDOSpoI4Cv9AI",
+          "scope": "The target asserts existence at each length. Green and Tao's Theorem 1.1 allows intervening primes. Shiu's Strings of Congruent Primes gives consecutive primes in a prescribed reduced residue class, where gaps may vary. The Palomar result covers lengths three through ten. The infinitude of consecutive prime progressions at a fixed length is a separate question. https://annals.math.princeton.edu/wp-content/uploads/annals-v167-n2-p03.pdf#page=2 and https://doi.org/10.1112/s0024610799007863",
+          "source_statement": "Erdős asks whether for every length there are that many consecutive primes in arithmetic progression. The question is in the first paragraph of Section II on printed page 302 of his 1975 Astérisque paper. Erdős and Dudley restate it on printed page 293 of their 1983 article. https://www.numdam.org/item/AST_1975__24-25__295_0.pdf#page=9"
+        },
+        "dependencies": "The frozen target imports Mathlib for natural-number arithmetic and Nat.nth Nat.Prime. Infinitude of the primes makes the prime enumeration total. The comparison with the upstream declaration uses its set cardinality and arithmetic-progression definitions.",
+        "domains": "The length, starting index, common difference, and offset are natural numbers. The lower bound on the length makes the natural domain equivalent to the stated integer domain.",
+        "evidence": {
+          "audit_sha256": "33b23a516ae652821181a16fdc107f04deb576c0d675b4583249584512187fef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c7f5945944795f922bbc0d84e5d1762ecd0a593ffb9d2c079b60f15939eebd8"
+        },
+        "nonvacuity": "The primes three, five, and seven occur consecutively and have common difference two. They witness the first required length with zero-based starting index one.",
+        "preparer": "site-publication-0b0539d050725d78111ff928ddcc77b598065867",
+        "reviewer": "site-review-FoZz5KDTRA9Zh5GPiZyDNqRnhJk87rmDOSpoI4Cv9AI",
+        "source_sha256": "66976699012650f6d6aba5256fc138b3ef619cd41f662236675d714941171ebb",
+        "target_digest": "5ad42ee36d833c69b4b10924406dd26fba12f7f9953af2b8c78e215b73d060b4"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "0b0539d050725d78111ff928ddcc77b598065867",
         "sha256": "66976699012650f6d6aba5256fc138b3ef619cd41f662236675d714941171ebb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5ad42ee36d833c69b4b10924406dd26fba12f7f9953af2b8c78e215b73d060b4"
     }
   }

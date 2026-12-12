@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_0=2,p_1=3,p_2=5,\\ldots$ list all primes in increasing order.",
+      "id": "prime-enumeration",
+      "lean_fragment": "Nat.nth Nat.Prime (a + i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\geq 3$",
+      "id": "prescribed-length",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist a starting index $a$ and a positive common difference $d$",
+      "id": "witnesses",
+      "lean_fragment": "∃ a d : ℕ, 0 < d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The progression takes a block of consecutive entries from the full increasing prime sequence, so no other prime lies between successive terms.",
+      "id": "consecutive-block",
+      "lean_fragment": "∀ i : ℕ, i < k → Nat.nth Nat.Prime (a + i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np_{a+i}=p_a+i d\\qquad(0\\leq i<k)\n$$",
+      "id": "arithmetic-equality",
+      "lean_fragment": "∀ i : ℕ, i < k → Nat.nth Nat.Prime (a + i) = Nat.nth Nat.Prime a + i * d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b0539d050725d78111ff928ddcc77b598065867",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition uses consecutive indices in the full increasing sequence of primes and requires a positive common gap. A proof would establish existence at every requested length. A disproof would rule out a block at some requested length.",
+      "credit": "Paul Erdős asked the question in his 1975 paper and mentioned preliminary work with Alfréd Rényi on the three-term case. Harvey Dubner and his coauthors reported examples with eight, nine, and ten terms, including a ten-term example found by Manfred Toplic. Alp Albayrak formalized existence for lengths three through ten.",
+      "motivation": "Equal gaps between consecutive primes impose two conditions at once. Each chosen term must be prime, and every prime between the endpoints must be one of the chosen terms. The Green–Tao theorem gives arbitrarily long progressions of prime terms and allows intervening primes. Consecutive primes in a single residue class can still have unequal gaps.",
+      "statement": "Let $p_0=2,p_1=3,p_2=5,\\ldots$ list all primes in increasing order. For every integer $k\\geq 3$, do there exist a starting index $a$ and a positive common difference $d$ satisfying the following equality?\n\n$$\np_{a+i}=p_a+i d\\qquad(0\\leq i<k)\n$$",
+      "title": "Arbitrarily long arithmetic progressions of consecutive primes"
+    },
+    "zh": {
+      "contribution": "Lean 命题在全体素数的递增序列中取连续下标，并要求相邻项之间有相同的正间距。证明将确立每个所要求长度的存在性。否证将排除某个所要求长度的所有候选区块。",
+      "credit": "保罗·埃尔德什在一九七五年的论文中提出此问，并提到他与阿尔弗雷德·雷尼对三项情形的初步研究。哈维·杜布纳及合作者报告了八项、九项和十项的实例，其中一组十项实例由曼弗雷德·托普利奇找到。阿尔普·阿尔巴伊拉克形式化验证了长度三至十的存在性。",
+      "motivation": "连续素数的等差数列同时要求每一项都是素数，且首末项之间的每个素数都在数列中。格林与陶哲轩的定理保证存在任意长的素数等差数列，其中相邻两项之间可以夹有其他素数。落在同一剩余类的连续素数仍可能有不相等的相邻间距。",
+      "statement": "将全体素数按递增顺序记为 $p_0=2,p_1=3,p_2=5,\\ldots$。对每个整数 $k\\geq 3$，是否存在起始下标 $a$ 和正公差 $d$，使下式成立？\n\n$$\np_{a+i}=p_a+i d\\qquad(0\\leq i<k)\n$$",
+      "title": "任意长度的连续素数等差数列"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-3253-ArbitrarilyLongConsecutivePrimeArithmeticProgressions",
+  "review_scope": {
+    "boundary_cases": "The first required length is three. Singletons and adjacent pairs supply the trivial positive lengths below three. Offset zero selects the initial prime, and the final offset is k minus one.",
+    "correspondence": {
+      "conclusion": "For each admissible length, one start and one common difference work for all offsets below that length. The block contains every prime from its first term to its last term.",
+      "correspondence": "At FormalConjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b, Erdos141.erdos_141 requires the same set of size k to be both an arithmetic progression and a block of consecutive primes. A positive difference makes the natural-number progression strictly increasing. An upstream witness has positive difference because a zero difference would make its set a singleton. The two increasing enumerations of that set agree term by term. Conversely, the frozen equality gives the two enumerations of a set of size k. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/141.lean",
+      "definitions": "The full increasing prime sequence is the zero-based enumeration Nat.nth Nat.Prime. The offset i selects the prime at the absolute index a + i. Ordinary natural-number multiplication gives the displacement i * d.",
+      "hypotheses": "The length k is a natural number at least three. The start and offset are natural numbers. The chosen natural common difference is positive.",
+      "reviewer": "site-review-FoZz5KDTRA9Zh5GPiZyDNqRnhJk87rmDOSpoI4Cv9AI",
+      "scope": "The target asserts existence at each length. Green and Tao's Theorem 1.1 allows intervening primes. Shiu's Strings of Congruent Primes gives consecutive primes in a prescribed reduced residue class, where gaps may vary. The Palomar result covers lengths three through ten. The infinitude of consecutive prime progressions at a fixed length is a separate question. https://annals.math.princeton.edu/wp-content/uploads/annals-v167-n2-p03.pdf#page=2 and https://doi.org/10.1112/s0024610799007863",
+      "source_statement": "Erdős asks whether for every length there are that many consecutive primes in arithmetic progression. The question is in the first paragraph of Section II on printed page 302 of his 1975 Astérisque paper. Erdős and Dudley restate it on printed page 293 of their 1983 article. https://www.numdam.org/item/AST_1975__24-25__295_0.pdf#page=9"
+    },
+    "dependencies": "The frozen target imports Mathlib for natural-number arithmetic and Nat.nth Nat.Prime. Infinitude of the primes makes the prime enumeration total. The comparison with the upstream declaration uses its set cardinality and arithmetic-progression definitions.",
+    "domains": "The length, starting index, common difference, and offset are natural numbers. The lower bound on the length makes the natural domain equivalent to the stated integer domain.",
+    "nonvacuity": "The primes three, five, and seven occur consecutively and have common difference two. They witness the first required length with zero-based starting index one.",
+    "preparer": "site-publication-0b0539d050725d78111ff928ddcc77b598065867",
+    "reviewer": "site-review-FoZz5KDTRA9Zh5GPiZyDNqRnhJk87rmDOSpoI4Cv9AI",
+    "source_sha256": "66976699012650f6d6aba5256fc138b3ef619cd41f662236675d714941171ebb",
+    "target_digest": "5ad42ee36d833c69b4b10924406dd26fba12f7f9953af2b8c78e215b73d060b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Problems and results in combinatorial number theory, Section II, first paragraph on printed page 302.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in the cited paper and mentioned preliminary work on the three-term case with Alfréd Rényi. Dubner, Forbes, Lygeros, Mizony, Nelson and Zimmermann reported finite examples, including a ten-term progression found by Manfred Toplic. Alp Albayrak formalized existence for lengths three through ten.",
+    "revision": "0b0539d050725d78111ff928ddcc77b598065867",
+    "sha256": "66976699012650f6d6aba5256fc138b3ef619cd41f662236675d714941171ebb"
+  },
+  "source_digest": "66976699012650f6d6aba5256fc138b3ef619cd41f662236675d714941171ebb",
+  "sources": {
+    "README.md": {
+      "sha256": "66976699012650f6d6aba5256fc138b3ef619cd41f662236675d714941171ebb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ, 3 ≤ k → ∃ a d : ℕ, 0 < d ∧\n  ∀ i : ℕ, i < k → Nat.nth Nat.Prime (a + i) = Nat.nth Nat.Prime a + i * d\n)\n",
+    "state": "preparing",
+    "target_digest": "5ad42ee36d833c69b4b10924406dd26fba12f7f9953af2b8c78e215b73d060b4"
+  },
+  "target_id": "proposition"
+}

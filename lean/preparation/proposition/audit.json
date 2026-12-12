@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices zero, one, and two give two, three, and five.",
+      "clause": "prime-enumeration",
+      "conclusion": "The frozen prime symbol denotes the prime with the specified zero-based index.",
+      "definitions": "Nat.nth Nat.Prime enumerates all primes in increasing order.",
+      "dependencies": "The statement uses the Mathlib natural-number enumeration and prime predicate.",
+      "hypotheses": "Primes are taken in the natural numbers and the prime set is infinite.",
+      "nonvacuity": "Every natural index selects a prime.",
+      "quantifiers": "One fixed prime enumeration is used for every starting index and offset.",
+      "scope_and_credit": "The full list is the sequence of consecutive primes in Erdős's question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length three is included. One term and two adjacent primes supply the smaller positive lengths.",
+      "clause": "prescribed-length",
+      "conclusion": "Each admissible length receives its own existence assertion.",
+      "definitions": "The length is the number of terms in the block.",
+      "dependencies": "The lower bound is an ordinary comparison of natural numbers.",
+      "hypotheses": "Admissible lengths are integers at least three, all of which are natural numbers.",
+      "nonvacuity": "The bound admits arbitrarily large lengths.",
+      "quantifiers": "The universal length quantifier precedes the existential witnesses.",
+      "scope_and_credit": "Erdős asks for every length. The finite verification credited to Albayrak stops at ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is admitted as a candidate. Difference zero would repeat the initial term.",
+      "clause": "witnesses",
+      "conclusion": "One start and one positive difference define an increasing progression for the chosen length.",
+      "definitions": "The start is an index. The common difference is measured in prime values.",
+      "dependencies": "Natural-number addition and multiplication express the positive spacing.",
+      "hypotheses": "The starting index is nonnegative and the common difference is a positive integer.",
+      "nonvacuity": "Start one and difference two give the consecutive primes three, five, and seven.",
+      "quantifiers": "The start and difference may depend on the length and are fixed for all offsets in that block.",
+      "scope_and_credit": "The upstream cardinality condition also forces a positive difference over the natural numbers at these lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first offset is zero. The final one is one less than the length.",
+      "clause": "consecutive-block",
+      "conclusion": "Successive terms are adjacent in the complete ordered list of primes.",
+      "definitions": "Adding the offset to the starting index selects successive entries of the full prime sequence.",
+      "dependencies": "The index test uses the strictly increasing enumeration of all natural primes.",
+      "hypotheses": "The offsets range over the full initial segment of the natural numbers below the length.",
+      "nonvacuity": "The prime terms five, eleven, and seventeen skip seven and thirteen and fail the block condition.",
+      "quantifiers": "Every natural offset strictly below the length is tested.",
+      "scope_and_credit": "Green and Tao's Theorem 1.1 asserts infinitely many prime progressions of each length and permits intervening primes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero offset yields the starting prime. The last offset fixes the final endpoint.",
+      "clause": "arithmetic-equality",
+      "conclusion": "Subtracting successive terms gives the same positive gap throughout the block.",
+      "definitions": "Each term equals the initial prime plus the offset multiplied by the common difference.",
+      "dependencies": "The frozen equation uses ordinary natural-number equality, addition, and multiplication.",
+      "hypotheses": "The offset is below the requested length and the common difference is positive.",
+      "nonvacuity": "The consecutive primes 503, 509, and 521 all have remainder two modulo three and their gaps are six and twelve.",
+      "quantifiers": "The equality holds at every offset with a single common difference.",
+      "scope_and_credit": "Shiu's congruent strings constrain remainders. The frozen equality requires equal gaps. https://doi.org/10.1112/s0024610799007863",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c7f5945944795f922bbc0d84e5d1762ecd0a593ffb9d2c079b60f15939eebd8",
+  "repository": "lean4human/L4H-20261212-201440-3253-ArbitrarilyLongConsecutivePrimeArithmeticProgressions",
+  "reviewer_operation": "site-review-FoZz5KDTRA9Zh5GPiZyDNqRnhJk87rmDOSpoI4Cv9AI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős's 1975 question asks for a consecutive prime progression at every length. The frozen proposition quantifies over all lengths from three onward and uses adjacent indices in the full prime sequence. The first two positive lengths are immediate. The 1983 restatement and the pinned FormalConjectures declaration agree on the scope. The Green–Tao theorem allows skipped primes, and Shiu's theorem imposes congruence with gaps that can vary. The finite examples and Palomar formalization are partial results. The saved open-question registration and bibliography preserve that scope.",
+  "source_digest": "66976699012650f6d6aba5256fc138b3ef619cd41f662236675d714941171ebb",
+  "target_id": "proposition"
+}
