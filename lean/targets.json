@@ -31,8 +31,8 @@
         "locator": "Problems and results in combinatorial number theory, Section II, first paragraph on printed page 302.",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the question in the cited paper and mentioned preliminary work on the three-term case with Alfréd Rényi. Dubner, Forbes, Lygeros, Mizony, Nelson and Zimmermann reported finite examples, including a ten-term progression found by Manfred Toplic. Alp Albayrak formalized existence for lengths three through ten.",
-        "revision": "6d5b8accf2f8db5fde989ee9dc0cf2034aeec6b8",
-        "sha256": "0026db57ebb6efeb14fb00a310412e33e20d03994840c50aaf874bce8c651a03"
+        "revision": "0b0539d050725d78111ff928ddcc77b598065867",
+        "sha256": "66976699012650f6d6aba5256fc138b3ef619cd41f662236675d714941171ebb"
       },
       "state": "preparing",
       "target_digest": "5ad42ee36d833c69b4b10924406dd26fba12f7f9953af2b8c78e215b73d060b4"
